@@ -1,0 +1,84 @@
+{
+  "name": "@pdfforge/react",
+  "version": "0.2.0",
+  "description": "Generate pixel-perfect PDFs from React components \u2014 invoices, reports, certificates. Tailwind, smart page breaks, vector charts, QR/barcodes.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "tailwindcss": ">=3.0.0",
+    "postcss": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    },
+    "postcss": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@pdfforge/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "pdf",
+    "react",
+    "jsx",
+    "nextjs",
+    "tailwind",
+    "html-to-pdf",
+    "pdf-generation",
+    "invoice",
+    "react-pdf",
+    "sdk"
+  ],
+  "homepage": "https://pdf-forge.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pdf-forge/pdfforge-js.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/pdf-forge/pdfforge-js/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "author": "pdfforge <contact@pdf-forge.dev> (https://pdf-forge.dev)"
+}

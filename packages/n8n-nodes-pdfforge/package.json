@@ -1,0 +1,67 @@
+{
+  "name": "n8n-nodes-pdfforge",
+  "version": "0.2.0",
+  "description": "n8n community node for pdfforge \u2014 generate, organize, convert, secure and fill PDFs.",
+  "license": "MIT",
+  "author": "pdfforge <contact@pdf-forge.dev> (https://pdf-forge.dev)",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "pdf",
+    "pdfforge",
+    "html-to-pdf",
+    "pdf-generation",
+    "merge-pdf",
+    "split-pdf",
+    "compress-pdf",
+    "fill-pdf-form",
+    "redact-pdf",
+    "invoice"
+  ],
+  "homepage": "https://pdf-forge.dev",
+  "bugs": {
+    "url": "https://github.com/pdf-forge/pdfforge-js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pdf-forge/pdfforge-js.git",
+    "directory": "packages/n8n-nodes-pdfforge"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && cp nodes/PdfForge/*.svg dist/nodes/PdfForge/",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint package.json \"credentials/**/*.ts\" \"nodes/**/*.ts\"",
+    "lintfix": "eslint package.json \"credentials/**/*.ts\" \"nodes/**/*.ts\" --fix",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/PdfForgeApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/PdfForge/PdfForge.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-n8n-nodes-base": "^1.16.7",
+    "jsonc-eslint-parser": "^2.4.2",
+    "n8n-workflow": "^1.70.0",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

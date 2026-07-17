@@ -1,0 +1,54 @@
+{
+  "name": "@pdfforge/core",
+  "version": "0.1.0",
+  "description": "PDF Forge SDK \u2014 Generate PDFs from HTML, URLs, and templates",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "pdf",
+    "html-to-pdf",
+    "pdf-generation",
+    "api",
+    "sdk"
+  ],
+  "author": "pdfforge <contact@pdf-forge.dev> (https://pdf-forge.dev)",
+  "homepage": "https://pdf-forge.dev",
+  "bugs": {
+    "url": "https://github.com/pdf-forge/pdfforge-js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pdf-forge/pdfforge-js.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

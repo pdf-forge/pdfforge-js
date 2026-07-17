@@ -1,0 +1,57 @@
+{
+  "name": "@pdfforge/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for pdfforge \u2014 let AI agents (Claude, Cursor) generate pixel-perfect PDFs from HTML or stored templates.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pdfforge-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@pdfforge/core": "workspace:*",
+    "zod": "^4.4.3"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pdf",
+    "html-to-pdf",
+    "pdf-generation",
+    "ai",
+    "claude",
+    "cursor",
+    "pdfforge"
+  ],
+  "homepage": "https://pdf-forge.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pdf-forge/pdfforge-js.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "author": "pdfforge <contact@pdf-forge.dev> (https://pdf-forge.dev)",
+  "bugs": {
+    "url": "https://github.com/pdf-forge/pdfforge-js/issues"
+  }
+}

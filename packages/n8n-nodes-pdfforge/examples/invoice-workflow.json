@@ -1,0 +1,169 @@
+{
+  "name": "PDFForge — Invoice generation & delivery",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## PDFForge demo — invoice pipeline\n\n**Generate → Watermark → Page numbers → Compress → Protect**\n\n1. *Invoice data* holds a sample payload (swap the Manual Trigger for a Webhook / Google Sheets to go live).\n2. Each **PDFForge** step reads the PDF from the `data` binary field and writes the result back to `data`, so the file flows down the chain.\n3. The final node outputs a **compressed, watermarked, page-numbered, password-protected** PDF — pipe it into Gmail / Google Drive / Write Binary File.\n\nAssign your **PDFForge API** credential on each PDFForge node after import.",
+        "height": 300,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "How it works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -40]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "When clicking Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 320]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "client", "value": "ACME SARL", "type": "string" },
+            { "id": "a2", "name": "invoice_no", "value": "FA-2026-0042", "type": "string" },
+            { "id": "a3", "name": "date", "value": "17/07/2026", "type": "string" },
+            { "id": "a4", "name": "amount", "value": "1 250 000 FCFA", "type": "string" },
+            { "id": "a5", "name": "password", "value": "acme-0042", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-1",
+      "name": "Invoice data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "resource": "generate",
+        "operation": "fromHtml",
+        "html": "=<!doctype html><html><head><meta charset=\"utf-8\"><style>body{font-family:Arial,Helvetica,sans-serif;color:#111;padding:8px}h1{color:#1a3566;margin:0 0 4px}.muted{color:#667}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5e7eb}tfoot td{font-weight:700;border-top:2px solid #1a3566}</style></head><body><h1>Facture {{ $json.invoice_no }}</h1><div class=\"muted\">Émise le {{ $json.date }}</div><p><strong>Client :</strong> {{ $json.client }}</p><table><thead><tr><th>Désignation</th><th>Qté</th><th>Montant</th></tr></thead><tbody><tr><td>Prestation de service</td><td>1</td><td>{{ $json.amount }}</td></tr></tbody><tfoot><tr><td colspan=\"2\">Total TTC</td><td>{{ $json.amount }}</td></tr></tfoot></table></body></html>",
+        "format": "A4",
+        "margin": "1.6cm",
+        "outputField": "data",
+        "fileName": "facture.pdf"
+      },
+      "id": "pf-generate",
+      "name": "Generate invoice (HTML)",
+      "type": "n8n-nodes-pdfforge.pdfForge",
+      "typeVersion": 2,
+      "position": [440, 320],
+      "credentials": {
+        "pdfForgeApi": { "id": "1", "name": "PDFForge account" }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "edit",
+        "operation": "watermark",
+        "binaryProperty": "data",
+        "watermarkText": "PAYÉ",
+        "watermarkOptions": {
+          "opacity": 0.22,
+          "color": "#1a3566",
+          "size": 64,
+          "diagonal": true,
+          "rotation": 45
+        },
+        "outputField": "data",
+        "fileName": "facture.pdf"
+      },
+      "id": "pf-watermark",
+      "name": "Stamp \"PAYÉ\"",
+      "type": "n8n-nodes-pdfforge.pdfForge",
+      "typeVersion": 2,
+      "position": [660, 320],
+      "credentials": {
+        "pdfForgeApi": { "id": "1", "name": "PDFForge account" }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "edit",
+        "operation": "pageNumbers",
+        "binaryProperty": "data",
+        "pageNumberOptions": {
+          "format": "Page %p / %P",
+          "position": "bottom-center",
+          "size": 9
+        },
+        "outputField": "data",
+        "fileName": "facture.pdf"
+      },
+      "id": "pf-pagenumbers",
+      "name": "Add page numbers",
+      "type": "n8n-nodes-pdfforge.pdfForge",
+      "typeVersion": 2,
+      "position": [880, 320],
+      "credentials": {
+        "pdfForgeApi": { "id": "1", "name": "PDFForge account" }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "convert",
+        "operation": "compress",
+        "binaryProperty": "data",
+        "outputField": "data",
+        "fileName": "facture.pdf"
+      },
+      "id": "pf-compress",
+      "name": "Compress",
+      "type": "n8n-nodes-pdfforge.pdfForge",
+      "typeVersion": 2,
+      "position": [1100, 320],
+      "credentials": {
+        "pdfForgeApi": { "id": "1", "name": "PDFForge account" }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "secure",
+        "operation": "protect",
+        "binaryProperty": "data",
+        "password": "={{ $('Invoice data').item.json.password }}",
+        "outputField": "data",
+        "fileName": "facture-protegee.pdf"
+      },
+      "id": "pf-protect",
+      "name": "Protect with password",
+      "type": "n8n-nodes-pdfforge.pdfForge",
+      "typeVersion": 2,
+      "position": [1320, 320],
+      "credentials": {
+        "pdfForgeApi": { "id": "1", "name": "PDFForge account" }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Test": {
+      "main": [[{ "node": "Invoice data", "type": "main", "index": 0 }]]
+    },
+    "Invoice data": {
+      "main": [[{ "node": "Generate invoice (HTML)", "type": "main", "index": 0 }]]
+    },
+    "Generate invoice (HTML)": {
+      "main": [[{ "node": "Stamp \"PAYÉ\"", "type": "main", "index": 0 }]]
+    },
+    "Stamp \"PAYÉ\"": {
+      "main": [[{ "node": "Add page numbers", "type": "main", "index": 0 }]]
+    },
+    "Add page numbers": {
+      "main": [[{ "node": "Compress", "type": "main", "index": 0 }]]
+    },
+    "Compress": {
+      "main": [[{ "node": "Protect with password", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {},
+  "meta": {}
+}
